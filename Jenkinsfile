@@ -20,8 +20,9 @@ pipeline {
                     docker run --rm \
                       -v $(pwd):/app \
                       -w /app \
+                      -v $HOME/.m2:/root/.m2 \
                       maven:3.9-eclipse-temurin-17 \
-                      mvn clean package
+                      mvn clean package -f /app/pom.xml
                 '''
             }
         }
