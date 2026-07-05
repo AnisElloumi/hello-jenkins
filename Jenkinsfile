@@ -14,27 +14,15 @@ pipeline {
             }
         }
 
-        stage('Build Maven') {
-            agent {
-                docker {
-                    image 'maven:3.9-eclipse-temurin-17'
-                    args '-v $HOME/.m2:/root/.m2'
-                }
-            }
+        stage('Build & Test Maven') {
             steps {
-                sh 'mvn clean package -DskipTests'
-            }
-        }
-
-        stage('Tests') {
-            agent {
-                docker {
-                    image 'maven:3.9-eclipse-temurin-17'
-                    args '-v $HOME/.m2:/root/.m2'
-                }
-            }
-            steps {
-                sh 'mvn test'
+                sh '''
+                    docker run --rm \
+                      -v $(pwd):/app \
+                      -w /app \
+                      maven:3.9-eclipse-temurin-17 \
+                      mvn clean package
+                '''
             }
         }
 
