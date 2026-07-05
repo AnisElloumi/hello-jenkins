@@ -8,7 +8,7 @@ public class HelloController {
 
     @GetMapping("/")
     public String hello() {
-        return "Hello Jenkins ! Pipeline CI/CD opérationnel 🚀";
+        return "Hello Jenkins v2 ! Premier test";
     }
 
     @GetMapping("/status")
